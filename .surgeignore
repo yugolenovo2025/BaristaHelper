@@ -1,0 +1,5 @@
+deploy.js
+.gitignore
+.surgeignore
+*.md
+node_modules

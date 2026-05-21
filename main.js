@@ -57,6 +57,15 @@ function initDefaults() {
     if (!ls('barista_concept'))          ls('barista_concept',          DEFAULT_CONCEPT);
     if (!ls('barista_notices'))          ls('barista_notices',          DEFAULT_NOTICES);
     if (!ls('barista_inventory'))        ls('barista_inventory',        DEFAULT_INVENTORY);
+    // 管理者アカウント（承認不要で初期作成）
+    if (!ls('user_BARISTAR')) {
+        ls('user_BARISTAR', {
+            username: 'BARISTAR', lineName: 'BARISTAR',
+            password: 'hok26barisup', icon: '☕',
+            coffee: '', tea: '', bio: '管理者',
+            registeredAt: new Date().toISOString()
+        });
+    }
 }
 
 // ==========================================
@@ -258,6 +267,11 @@ function setupNav() {
 
     // Login/register
     document.getElementById('login-back')?.addEventListener('click',    () => showScreen('home'));
+    document.getElementById('login-to-admin')?.addEventListener('click', () => {
+        const pass = prompt('管理者パスワードを入力してください:');
+        if (pass === 'hok26barisup') { renderAdminPage(); showScreen('admin'); }
+        else if (pass !== null) alert('パスワードが違います。');
+    });
     document.getElementById('mypage-back')?.addEventListener('click',   () => showScreen('home'));
     document.getElementById('to-register')?.addEventListener('click',   () => showScreen('register'));
     document.getElementById('to-login')?.addEventListener('click',      () => showScreen('login'));

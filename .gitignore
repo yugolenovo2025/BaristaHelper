@@ -1,0 +1,4 @@
+.vscode/
+*.exe
+Microsoft VS Code/
+node_modules/

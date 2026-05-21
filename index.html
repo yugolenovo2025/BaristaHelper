@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バリサポ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== ホーム画面 ==================== -->
+<div id="home-screen" class="screen">
+    <header class="home-header">
+        <div class="header-title">
+            <span class="header-coffee-icon">☕</span>
+            <h1>バリサポ</h1>
+        </div>
+        <div class="header-actions">
+            <button class="circle-btn" id="go-qr-btn" title="QRコード">⊞</button>
+            <button class="circle-btn notif-btn" id="go-notifications-btn" title="お知らせ">
+                🔔<span id="notif-badge" class="notif-badge hidden">0</span>
+            </button>
+            <button class="circle-btn" id="go-help-btn" title="ヘルプ">？</button>
+        </div>
+    </header>
+    <main>
+        <div id="home-greeting" class="greeting-box hidden"></div>
+        <div class="notice-box">
+            <h2>📢 お知らせ</h2>
+            <div id="notice-list"></div>
+        </div>
+        <div class="grid-container">
+            <button class="menu-tile" id="go-menu-btn">🗳️<span>メニュー選定</span></button>
+            <button class="menu-tile" id="go-guide-btn">📖<span>講習会ガイド</span></button>
+            <button class="menu-tile" id="go-event-btn">📢<span>参加はこちら</span></button>
+            <button class="menu-tile" id="go-manual-btn">🧪<span>マニュアル</span></button>
+            <button class="menu-tile" id="go-barista-btn">👤<span>バリスタ</span></button>
+            <button class="menu-tile" id="go-inventory-btn">📦<span>在庫</span></button>
+        </div>
+    </main>
+</div>
+
+<!-- ==================== お知らせ一覧画面 ==================== -->
+<div id="notifications-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="notifications-back-btn">◀ 戻る</button>
+        <h1>お知らせ一覧</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div id="notifications-list"></div>
+    </main>
+</div>
+
+<!-- ==================== ログイン画面 ==================== -->
+<div id="login-screen" class="screen hidden">
+    <header><h1>ログイン</h1></header>
+    <main class="form-container">
+        <div class="input-group">
+            <label>ユーザー名</label>
+            <input type="text" id="login-username" placeholder="ユーザー名を入力">
+        </div>
+        <div class="input-group">
+            <label>パスワード</label>
+            <input type="password" id="login-password" placeholder="パスワードを入力">
+        </div>
+        <button class="main-btn" id="login-submit">ログインする</button>
+        <p class="switch-form">アカウントをお持ちでない方は <span id="to-register">会員登録へ</span></p>
+        <button class="back-btn" id="login-back">ホームに戻る</button>
+    </main>
+</div>
+
+<!-- ==================== 会員登録画面 ==================== -->
+<div id="register-screen" class="screen hidden">
+    <header><h1>会員登録</h1></header>
+    <main class="form-container">
+        <div class="input-group">
+            <label>ユーザー名（なんでもOK）</label>
+            <input type="text" id="reg-username" placeholder="例：コーヒーマン">
+        </div>
+        <div class="input-group">
+            <label>LINE登録名（本人確認用・必須）</label>
+            <input type="text" id="reg-linename" placeholder="サークルのグループLINEと同じ名前">
+        </div>
+        <div class="input-group">
+            <label>パスワード</label>
+            <input type="password" id="reg-password" placeholder="パスワードを入力">
+        </div>
+        <div class="input-group">
+            <label>マイアイコンを選択</label>
+            <div class="icon-selector">
+                <label><input type="radio" name="reg-icon" value="☕" checked><span>☕</span></label>
+                <label><input type="radio" name="reg-icon" value="🫖"><span>🫖</span></label>
+                <label><input type="radio" name="reg-icon" value="🐱"><span>🐱</span></label>
+                <label><input type="radio" name="reg-icon" value="🐶"><span>🐶</span></label>
+                <label><input type="radio" name="reg-icon" value="🐻"><span>🐻</span></label>
+                <label><input type="radio" name="reg-icon" value="🌸"><span>🌸</span></label>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>好きなコーヒー</label>
+            <input type="text" id="reg-coffee" placeholder="例：エチオピア">
+        </div>
+        <div class="input-group">
+            <label>好きなお茶</label>
+            <input type="text" id="reg-tea" placeholder="例：アールグレイ">
+        </div>
+        <div class="input-group">
+            <label>一言</label>
+            <textarea id="reg-bio" placeholder="よろしくお願いします！"></textarea>
+        </div>
+        <button class="main-btn" id="register-submit">登録を完了する</button>
+        <p class="switch-form">すでに登録済みの方は <span id="to-login">ログインへ</span></p>
+    </main>
+</div>
+
+<!-- ==================== マイページ ==================== -->
+<div id="mypage-screen" class="screen hidden">
+    <header>
+        <h1>マイページ</h1>
+        <button class="circle-btn" id="logout-btn">🚪</button>
+    </header>
+    <main class="profile-container">
+        <div class="profile-header">
+            <div class="profile-icon" id="user-display-icon">☕</div>
+            <div>
+                <h2 id="user-display-name">ユーザー名</h2>
+                <button class="small-edit-btn" id="edit-profile-btn">✏️ プロフィールを編集</button>
+                <button class="small-edit-btn" id="edit-username-btn">✏️ 名前を変更</button>
+            </div>
+        </div>
+        <div class="profile-details">
+            <div class="detail-item"><strong>☕ 好きなコーヒー</strong><p id="user-display-coffee">-</p></div>
+            <div class="detail-item"><strong>🫖 好きなお茶</strong><p id="user-display-tea">-</p></div>
+            <div class="detail-item"><strong>💬 一言</strong><p id="user-display-bio">-</p></div>
+        </div>
+        <button class="back-btn" id="mypage-back">ホームに戻る</button>
+        <button class="admin-entry-btn" id="go-admin-btn">🔐 管理者専用ページ</button>
+    </main>
+</div>
+
+<!-- ==================== メニュー選定画面 ==================== -->
+<div id="menu-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="menu-back-btn">◀ 戻る</button>
+        <h1>メニュー選定</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="timeline-container">
+        <div class="cafe-concept-banner" id="concept-banner"></div>
+
+        <div class="vote-section">
+            <!-- アイスコーヒー投票 -->
+            <div class="vote-status-box">
+                <div class="vote-header">
+                    <h3>🧊 アイスコーヒー投票</h3>
+                    <div class="countdown-timer">⏳ <span id="time-left-ice">計算中...</span></div>
+                </div>
+                <div id="vote-results-ice"></div>
+                <div id="my-vote-ice" class="my-vote-tag" style="display:none;"></div>
+                <button id="cancel-vote-ice-btn" class="cancel-vote-btn hidden">投票を取り消す</button>
+                <div id="final-result-ice" class="final-result-box hidden"></div>
+            </div>
+            <!-- ホットコーヒー投票 -->
+            <div class="vote-status-box">
+                <div class="vote-header">
+                    <h3>♨️ ホットコーヒー投票</h3>
+                    <div class="countdown-timer">⏳ <span id="time-left-hot">計算中...</span></div>
+                </div>
+                <div id="vote-results-hot"></div>
+                <div id="my-vote-hot" class="my-vote-tag" style="display:none;"></div>
+                <button id="cancel-vote-hot-btn" class="cancel-vote-btn hidden">投票を取り消す</button>
+                <div id="final-result-hot" class="final-result-box hidden"></div>
+            </div>
+        </div>
+
+        <div id="timeline" class="timeline"></div>
+        <button id="go-chart-btn" class="large-rect-btn">📊 コーヒーの味わいチャートを見る</button>
+    </main>
+
+    <!-- FABボタン -->
+    <div class="fab-container">
+        <button class="fab-btn fab-ice" id="fab-vote-ice" title="アイス投票">🧊</button>
+        <button class="fab-btn fab-hot" id="fab-vote-hot" title="ホット投票">♨️</button>
+        <button class="fab-btn" id="fab-post" title="投稿する">✍️</button>
+    </div>
+
+    <!-- 投稿モーダル -->
+    <div id="post-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>新規投稿</h3>
+            <div class="input-group">
+                <label>タイトル（豆名など・任意）</label>
+                <input type="text" id="post-title" placeholder="例：エチオピア イルガチェフェ">
+            </div>
+            <div class="input-group">
+                <label>内容</label>
+                <textarea id="post-text" placeholder="おすすめの理由や意見を書こう！"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="back-btn" id="cancel-post">キャンセル</button>
+                <button class="main-btn" id="submit-post">投稿する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- アイス投票モーダル -->
+    <div id="vote-ice-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>🧊 アイスコーヒーに投票</h3>
+            <div class="vote-options" id="ice-vote-options"></div>
+            <div class="modal-actions">
+                <button class="back-btn" id="cancel-vote-ice">キャンセル</button>
+                <button class="main-btn" id="submit-vote-ice">投票する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ホット投票モーダル -->
+    <div id="vote-hot-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>♨️ ホットコーヒーに投票</h3>
+            <div class="vote-options" id="hot-vote-options"></div>
+            <div class="modal-actions">
+                <button class="back-btn" id="cancel-vote-hot">キャンセル</button>
+                <button class="main-btn" id="submit-vote-hot">投票する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返信モーダル -->
+    <div id="reply-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>返信する</h3>
+            <div id="reply-to-info" class="reply-to-info"></div>
+            <div class="input-group">
+                <label>返信内容</label>
+                <textarea id="reply-text" placeholder="返信を入力..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="back-btn" id="cancel-reply">キャンセル</button>
+                <button class="main-btn" id="submit-reply">返信する</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 味わいチャート画面 ==================== -->
+<div id="chart-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="chart-back-btn">◀ 戻る</button>
+        <h1>味わいチャート</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div class="chart-card">
+            <h3>エチオピア イルガチェフェ</h3><span class="chart-tag">浅煎り</span>
+            <div class="flavor-chart">
+                <div class="flavor-row"><span class="flavor-label">酸味</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:90%"></div></div><span class="flavor-val">9</span></div>
+                <div class="flavor-row"><span class="flavor-label">甘み</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:80%"></div></div><span class="flavor-val">8</span></div>
+                <div class="flavor-row"><span class="flavor-label">苦み</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:20%"></div></div><span class="flavor-val">2</span></div>
+                <div class="flavor-row"><span class="flavor-label">コク</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:60%"></div></div><span class="flavor-val">6</span></div>
+                <div class="flavor-row"><span class="flavor-label">香り</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:95%"></div></div><span class="flavor-val">9.5</span></div>
+            </div>
+            <p class="chart-note">ベリー系のフルーティーな香りが特徴。紅茶のような軽やかさ。アイス向き。</p>
+        </div>
+        <div class="chart-card">
+            <h3>ケニア AA</h3><span class="chart-tag">中煎り</span>
+            <div class="flavor-chart">
+                <div class="flavor-row"><span class="flavor-label">酸味</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:70%"></div></div><span class="flavor-val">7</span></div>
+                <div class="flavor-row"><span class="flavor-label">甘み</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:75%"></div></div><span class="flavor-val">7.5</span></div>
+                <div class="flavor-row"><span class="flavor-label">苦み</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:50%"></div></div><span class="flavor-val">5</span></div>
+                <div class="flavor-row"><span class="flavor-label">コク</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:80%"></div></div><span class="flavor-val">8</span></div>
+                <div class="flavor-row"><span class="flavor-label">香り</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:80%"></div></div><span class="flavor-val">8</span></div>
+            </div>
+            <p class="chart-note">黒糖とベリーを思わせる複雑な風味。ホット・アイス両方に対応。</p>
+        </div>
+        <div class="chart-card">
+            <h3>コロンビア スプレモ</h3><span class="chart-tag">中深煎り</span>
+            <div class="flavor-chart">
+                <div class="flavor-row"><span class="flavor-label">酸味</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:40%"></div></div><span class="flavor-val">4</span></div>
+                <div class="flavor-row"><span class="flavor-label">甘み</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:70%"></div></div><span class="flavor-val">7</span></div>
+                <div class="flavor-row"><span class="flavor-label">苦み</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:65%"></div></div><span class="flavor-val">6.5</span></div>
+                <div class="flavor-row"><span class="flavor-label">コク</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:85%"></div></div><span class="flavor-val">8.5</span></div>
+                <div class="flavor-row"><span class="flavor-label">香り</span><div class="flavor-bar-bg"><div class="flavor-bar-fill" style="width:70%"></div></div><span class="flavor-val">7</span></div>
+            </div>
+            <p class="chart-note">バランスが良くチョコレート風味のあるクラシックなコーヒー。初心者にもおすすめ。</p>
+        </div>
+    </main>
+</div>
+
+<!-- ==================== バリスタ（メンバー名鑑）画面 ==================== -->
+<div id="barista-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="barista-back-btn">◀ 戻る</button>
+        <h1>メンバー名鑑</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div id="member-grid" class="member-grid"></div>
+    </main>
+</div>
+
+<!-- ==================== イベント参加画面 ==================== -->
+<div id="event-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="event-back-btn">◀ 戻る</button>
+        <h1>イベントへの参加</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div class="event-card">
+            <h3>👑 リーダーズ募集</h3>
+            <p>次回のカフェに向けた事前準備や書類作成などを担うコアチームです！バリスタ部からの積極的な参加をお待ちしています。</p>
+            <div id="leaders-participant-list" class="participant-list"></div>
+            <button class="main-btn" id="join-leaders-btn">リーダーズに立候補する</button>
+            <button class="cancel-vote-btn hidden" id="cancel-leaders-btn">参加を取り消す</button>
+        </div>
+        <div class="event-card">
+            <h3>📖 6/14 バリスタ講習会</h3>
+            <p>初心者向けからスキルアップまで！参加希望の枠を選んでお申し込みください。</p>
+            <div class="input-group" style="margin-bottom:15px;">
+                <label>希望する枠</label>
+                <div class="role-selector">
+                    <label><input type="radio" name="workshop-role" value="参加者" checked><span>参加者</span></label>
+                    <label><input type="radio" name="workshop-role" value="講習者"><span>講習者</span></label>
+                    <label><input type="radio" name="workshop-role" value="サポート"><span>サポート</span></label>
+                </div>
+            </div>
+            <div id="workshop-participant-list" class="participant-list"></div>
+            <button class="main-btn" id="join-workshop-btn">講習会に申し込む</button>
+            <button class="cancel-vote-btn hidden" id="cancel-workshop-btn">参加を取り消す</button>
+        </div>
+    </main>
+</div>
+
+<!-- ==================== 講習会ガイド画面 ==================== -->
+<div id="guide-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="guide-back-btn">◀ 戻る</button>
+        <h1>講習会ガイド</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div class="search-bar-box">
+            <input type="text" id="guide-search" placeholder="🔍 キーワードで検索...">
+        </div>
+        <p class="section-subtitle">📅 6/14 飲み物講習会</p>
+        <div id="guide-list"></div>
+    </main>
+</div>
+
+<!-- ==================== 講習会ガイド詳細画面 ==================== -->
+<div id="guide-detail-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="guide-detail-back-btn">◀ 戻る</button>
+        <h1 id="guide-detail-title">タイトル</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div id="guide-detail-content"></div>
+    </main>
+</div>
+
+<!-- ==================== ドリンクマニュアル画面 ==================== -->
+<div id="manual-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="manual-back-btn">◀ 戻る</button>
+        <h1>ドリンクマニュアル</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div class="search-bar-box">
+            <input type="text" id="manual-search" placeholder="🔍 ドリンク名で検索...">
+        </div>
+        <div id="manual-list"></div>
+    </main>
+</div>
+
+<!-- ==================== ドリンクマニュアル詳細画面 ==================== -->
+<div id="manual-detail-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="manual-detail-back-btn">◀ 戻る</button>
+        <h1 id="manual-detail-title">ドリンク名</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div id="manual-detail-content"></div>
+        <button class="line-share-btn" id="line-share-btn">📤 LINEでこのページを共有</button>
+    </main>
+</div>
+
+<!-- ==================== 在庫画面 ==================== -->
+<div id="inventory-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="inventory-back-btn">◀ 戻る</button>
+        <h1>在庫状況</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <p class="update-date">📅 更新日: <span id="inventory-updated">-</span></p>
+        <h3 class="inventory-section-title">☕ コーヒー豆</h3>
+        <div id="inventory-coffee" class="inventory-list"></div>
+        <h3 class="inventory-section-title">🫖 茶葉</h3>
+        <div id="inventory-tea" class="inventory-list"></div>
+    </main>
+</div>
+
+<!-- ==================== お知らせ詳細画面 ==================== -->
+<div id="notice-detail-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="notice-detail-back-btn">◀ 戻る</button>
+        <h1>お知らせ詳細</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div id="notice-detail-content"></div>
+        <button class="line-share-btn" id="notice-line-share-btn">📤 LINEでこのお知らせを共有</button>
+    </main>
+</div>
+
+<!-- ==================== ヘルプ画面 ==================== -->
+<div id="help-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="help-back-btn">◀ 戻る</button>
+        <h1>使い方・ヘルプ</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div class="help-section">
+            <h3>🔰 バリサポとは？</h3>
+            <p>北大カフェプロジェクト バリスタ部の活動支援アプリ「バリスタサポート（バリサポ）」です。新メニュー選定・イベント参加・ドリンクマニュアルなど、部活動を効率的にサポートします。</p>
+        </div>
+        <div class="help-section">
+            <h3>📱 主な機能</h3>
+            <ul>
+                <li><strong>メニュー選定:</strong> 次回カフェの豆に投票・意見投稿</li>
+                <li><strong>参加はこちら:</strong> 講習会・リーダーズ等への申し込み</li>
+                <li><strong>講習会ガイド:</strong> 講習会を補助する資料など</li>
+                <li><strong>マニュアル:</strong> 各ドリンクの作り方</li>
+                <li><strong>バリスタ:</strong> メンバー名鑑</li>
+                <li><strong>在庫:</strong> 豆・茶葉の在庫確認</li>
+            </ul>
+        </div>
+        <div class="help-section security-section">
+            <h3>🔒 プライバシーについて</h3>
+            <p>バリサポは、北大カフェプロジェクトのメンバー（主にバリスタ部）だけが使えるクローズドなアプリです。</p>
+            <p>登録時にいただくのはニックネームとLINE登録名のみです。LINE名は本人確認のためにのみ使用します。本名・連絡先などの個人情報や、一切の権限を必要としません。</p>
+            <p>ログイン日時・閲覧履歴・足跡などは記録されず、管理者や他のメンバーに見えることも一切ありません。投票は誰が何を選んだかは非公開で、集計結果だけが表示されます。</p>
+            <p>すべてのデータはあなたのブラウザ内のみに保存されます。安心してご利用ください。</p>
+        </div>
+    </main>
+</div>
+
+<!-- ==================== 管理者ページ ==================== -->
+<div id="admin-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="admin-back-btn">◀ 戻る</button>
+        <h1>👑 管理者ページ</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="members">会員管理</button>
+            <button class="admin-tab" data-tab="events">参加状況</button>
+            <button class="admin-tab" data-tab="content">コンテンツ</button>
+            <button class="admin-tab" data-tab="settings">設定</button>
+        </div>
+
+        <!-- 会員管理タブ -->
+        <div id="admin-tab-members" class="admin-tab-content">
+            <div class="admin-section">
+                <h3>⏳ 承認待ちユーザー</h3>
+                <div id="admin-pending-list"></div>
+            </div>
+            <div class="admin-section">
+                <h3>👥 会員一覧（LINE名照合）</h3>
+                <div id="admin-user-list"></div>
+            </div>
+            <div class="admin-section">
+                <h3>⚠️ ユーザーへの警告・アクセス制限</h3>
+                <div class="input-group">
+                    <label>対象ユーザー名</label>
+                    <input type="text" id="admin-warn-username" placeholder="ユーザー名を入力">
+                </div>
+                <button class="main-btn danger-btn" id="admin-warn-btn">警告を送りアクセス制限</button>
+            </div>
+        </div>
+
+        <!-- 参加状況タブ -->
+        <div id="admin-tab-events" class="admin-tab-content hidden">
+            <div class="admin-section">
+                <h3>👑 リーダーズ参加者</h3>
+                <div id="admin-leaders-list"></div>
+            </div>
+            <div class="admin-section">
+                <h3>📖 講習会参加者</h3>
+                <div id="admin-workshop-list"></div>
+            </div>
+        </div>
+
+        <!-- コンテンツ管理タブ -->
+        <div id="admin-tab-content" class="admin-tab-content hidden">
+            <div class="admin-section">
+                <h3>☕ カフェコンセプト編集</h3>
+                <div class="input-group">
+                    <label>タイトル</label>
+                    <input type="text" id="admin-concept-title" placeholder="例：幻想的なカフェ">
+                </div>
+                <div class="input-group">
+                    <label>開催日</label>
+                    <input type="text" id="admin-concept-date" placeholder="例：6月15日">
+                </div>
+                <div class="input-group">
+                    <label>コンセプト文</label>
+                    <textarea id="admin-concept-text" placeholder="コンセプトの説明..."></textarea>
+                </div>
+                <button class="main-btn" id="admin-update-concept">コンセプトを更新</button>
+            </div>
+            <div class="admin-section">
+                <h3>🗳️ 投票候補の設定</h3>
+                <div class="input-group">
+                    <label>アイスコーヒー候補（改行区切り）</label>
+                    <textarea id="admin-ice-options" style="height:90px;"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>ホットコーヒー候補（改行区切り）</label>
+                    <textarea id="admin-hot-options" style="height:90px;"></textarea>
+                </div>
+                <button class="main-btn" id="admin-update-options">投票候補を更新</button>
+            </div>
+            <div class="admin-section">
+                <h3>🗑️ データのリセット</h3>
+                <button class="main-btn danger-btn" id="admin-reset-votes" style="margin-bottom:8px;">投票データをリセット</button>
+                <button class="main-btn danger-btn" id="admin-reset-timeline" style="margin-bottom:8px;">タイムラインをリセット</button>
+                <button class="main-btn danger-btn" id="admin-reset-events">イベント参加者をリセット</button>
+            </div>
+            <div class="admin-section">
+                <h3>✂️ 特定の投稿を削除</h3>
+                <div id="admin-post-list"></div>
+            </div>
+            <div class="admin-section">
+                <h3>📢 お知らせの編集</h3>
+                <div class="input-group">
+                    <label>タイトル</label>
+                    <input type="text" id="admin-notice-title">
+                </div>
+                <div class="input-group">
+                    <label>内容</label>
+                    <textarea id="admin-notice-content" style="height:120px;"></textarea>
+                </div>
+                <button class="main-btn" id="admin-update-notice">お知らせを更新</button>
+            </div>
+            <div class="admin-section">
+                <h3>📁 過去カフェアーカイブ</h3>
+                <button class="main-btn" id="go-archive-btn">アーカイブを管理する</button>
+            </div>
+        </div>
+
+        <!-- 設定タブ -->
+        <div id="admin-tab-settings" class="admin-tab-content hidden">
+            <div class="admin-section">
+                <h3>⏰ 投票締め切り設定</h3>
+                <div class="input-group">
+                    <label>🧊 アイスコーヒー締め切り</label>
+                    <input type="datetime-local" id="admin-deadline-ice">
+                </div>
+                <div class="input-group">
+                    <label>♨️ ホットコーヒー締め切り</label>
+                    <input type="datetime-local" id="admin-deadline-hot">
+                </div>
+                <button class="main-btn" id="admin-save-deadlines">締め切りを保存</button>
+            </div>
+            <div class="admin-section">
+                <h3>🔗 アプリURL（QRコード用）</h3>
+                <div class="input-group">
+                    <label>アプリのURL</label>
+                    <input type="text" id="admin-app-url" placeholder="https://...">
+                </div>
+                <button class="main-btn" id="admin-save-url">URLを保存</button>
+            </div>
+            <div class="admin-section">
+                <h3>📦 在庫品目の管理</h3>
+                <div id="inventory-form-items"></div>
+                <button class="back-btn" id="admin-add-inventory-item" style="margin-top:10px;">＋ 品目を追加</button>
+                <button class="main-btn" id="admin-save-inventory" style="margin-top:10px;">在庫を保存</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ==================== 過去カフェアーカイブ画面 ==================== -->
+<div id="archive-screen" class="screen hidden">
+    <header>
+        <button class="back-btn-icon" id="archive-back-btn">◀ 戻る</button>
+        <h1>過去カフェアーカイブ</h1>
+        <div style="width:60px;"></div>
+    </header>
+    <main class="form-container">
+        <div id="archive-list"></div>
+    </main>
+</div>
+
+<!-- ==================== ボトムナビゲーション ==================== -->
+<nav id="bottom-nav" class="bottom-nav">
+    <button class="nav-btn" data-target="home-screen">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">ホーム</span>
+    </button>
+    <button class="nav-btn" data-target="menu-screen">
+        <span class="nav-icon">🗳️</span>
+        <span class="nav-label">メニュー</span>
+    </button>
+    <button class="nav-btn" data-target="event-screen">
+        <span class="nav-icon">📢</span>
+        <span class="nav-label">参加</span>
+    </button>
+    <button class="nav-btn" data-target="manual-screen">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">マニュアル</span>
+    </button>
+    <button class="nav-btn" data-target="mypage-screen">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">マイページ</span>
+    </button>
+</nav>
+
+<!-- ==================== グローバルモーダル ==================== -->
+
+<!-- メンバープロフィールモーダル -->
+<div id="member-profile-modal" class="modal hidden">
+    <div class="modal-content" style="position:relative;">
+        <button class="close-modal-btn" id="close-profile-modal">×</button>
+        <div class="profile-header" style="border:none;margin-bottom:10px;padding:0;">
+            <div class="profile-icon" id="modal-member-icon">☕</div>
+            <h2 id="modal-member-name">名前</h2>
+        </div>
+        <div class="profile-details" style="border:none;padding:0;">
+            <div class="detail-item"><strong>☕ 好きなコーヒー</strong><p id="modal-member-coffee">-</p></div>
+            <div class="detail-item"><strong>🫖 好きなお茶</strong><p id="modal-member-tea">-</p></div>
+            <div class="detail-item"><strong>💬 一言</strong><p id="modal-member-bio">-</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- 賞味期限モーダル -->
+<div id="expiry-modal" class="modal hidden">
+    <div class="modal-content">
+        <h3 id="expiry-item-name">アイテム名</h3>
+        <p>賞味期限: <strong id="expiry-date">-</strong></p>
+        <p>在庫量: <strong id="expiry-amount">-</strong></p>
+        <button class="main-btn" id="close-expiry-modal">閉じる</button>
+    </div>
+</div>
+
+<!-- プロフィール編集モーダル -->
+<div id="edit-profile-modal" class="modal hidden">
+    <div class="modal-content">
+        <h3>プロフィールを編集</h3>
+        <div class="input-group">
+            <label>マイアイコンを選択</label>
+            <div class="icon-selector">
+                <label><input type="radio" name="edit-icon" value="☕"><span>☕</span></label>
+                <label><input type="radio" name="edit-icon" value="🫖"><span>🫖</span></label>
+                <label><input type="radio" name="edit-icon" value="🐱"><span>🐱</span></label>
+                <label><input type="radio" name="edit-icon" value="🐶"><span>🐶</span></label>
+                <label><input type="radio" name="edit-icon" value="🐻"><span>🐻</span></label>
+                <label><input type="radio" name="edit-icon" value="🌸"><span>🌸</span></label>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>好きなコーヒー</label>
+            <input type="text" id="edit-coffee" placeholder="例：エチオピア">
+        </div>
+        <div class="input-group">
+            <label>好きなお茶</label>
+            <input type="text" id="edit-tea" placeholder="例：アールグレイ">
+        </div>
+        <div class="input-group">
+            <label>一言</label>
+            <textarea id="edit-bio" placeholder="よろしくお願いします！"></textarea>
+        </div>
+        <div class="modal-actions">
+            <button class="back-btn" id="cancel-edit-profile">キャンセル</button>
+            <button class="main-btn" id="save-edit-profile">保存する</button>
+        </div>
+    </div>
+</div>
+
+<!-- QRコードモーダル -->
+<div id="qr-modal" class="modal hidden">
+    <div class="modal-content" style="text-align:center;">
+        <h3>QRコード共有</h3>
+        <div class="qr-display">
+            <img id="qr-img" src="" alt="QRコード" style="max-width:200px;width:100%;border-radius:10px;">
+        </div>
+        <p class="qr-url-label">アプリURL</p>
+        <span id="qr-url-display" class="qr-url-text"></span>
+        <div class="modal-actions" style="margin-top:16px;">
+            <button class="main-btn" id="close-qr-modal">閉じる</button>
+        </div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
